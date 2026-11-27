@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import type { Request, Response, NextFunction } from 'express';
-import type { SessionInfo, UserAccount } from '../shared/types';
+import type { SessionInfo, UserAccount } from '../shared/types.ts';
 
 export interface ActiveSession {
   token: string;

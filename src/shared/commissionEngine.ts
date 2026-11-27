@@ -1,4 +1,4 @@
-import type { CommissionMode, CommissionSlab, FeeDirection, MfsOperator } from './types';
+import type { CommissionMode, CommissionSlab, FeeDirection, MfsOperator } from './types.ts';
 
 export interface CommissionCalculationInput {
   amount: number;

@@ -13,7 +13,7 @@ import {
   toPublicSessionInfo,
   verifySecret,
   type AuthedRequest,
-} from './auth';
+} from './auth.ts';
 import {
   erpDb,
   nextInvoiceNo,
@@ -22,8 +22,8 @@ import {
   todayIso,
   uid,
   type ErpDatabaseState,
-} from './db/store';
-import { ERP_MONGOOSE_SCHEMA_BLUEPRINTS } from './db/schemas';
+} from './db/store.ts';
+import { ERP_MONGOOSE_SCHEMA_BLUEPRINTS } from './db/schemas.ts';
 import {
   buildReversalDraft,
   buildValidatedJournalVoucher,
@@ -35,17 +35,17 @@ import {
   computeSupplierAging,
   computeTrialBalance,
   type JournalDraft,
-} from '../shared/accountingEngine';
+} from '../shared/accountingEngine.ts';
 import {
   calculateDynamicCommission,
   computeMfsAccountingDeltas,
   evaluateOperatorLimits,
   normalizeDrawerDues,
   roundMoney,
-} from '../shared/commissionEngine';
-import { registerExtendedRoutes } from './extendedRoutes';
-import { registerV2Routes } from './v2Routes';
-import { registerV3Routes } from './v3Routes';
+} from '../shared/commissionEngine.ts';
+import { registerExtendedRoutes } from './extendedRoutes.ts';
+import { registerV2Routes } from './v2Routes.ts';
+import { registerV3Routes } from './v3Routes.ts';
 import type {
   BankAccount,
   BankTransaction,
@@ -66,7 +66,7 @@ import type {
   Supplier,
   Tenant,
   TenantStatus,
-} from '../shared/types';
+} from '../shared/types.ts';
 
 function activeTenantId(req: AuthedRequest): string {
   const s = req.session!;

@@ -5,25 +5,25 @@ import {
   requirePermission,
   requireTenantContext,
   type AuthedRequest,
-} from './auth';
+} from './auth.ts';
 import {
   erpDb,
   nextVoucherNo,
   todayIso,
   uid,
   type ErpDatabaseState,
-} from './db/store';
+} from './db/store.ts';
 import {
   buildValidatedJournalVoucher,
   computeCustomerNetBalance,
   type JournalDraft,
-} from '../shared/accountingEngine';
+} from '../shared/accountingEngine.ts';
 import {
   applyDrawerDueCollection,
   calculateBanglaQrMdrSplit,
   normalizeDrawerDues,
   roundMoney,
-} from '../shared/commissionEngine';
+} from '../shared/commissionEngine.ts';
 import type {
   BanglaQrMdrConfig,
   Branch,
@@ -36,7 +36,7 @@ import type {
   UnifiedTransaction,
   UnifiedTxnType,
   UserAccount,
-} from '../shared/types';
+} from '../shared/types.ts';
 
 function activeTenantId(req: AuthedRequest): string {
   const s = req.session!;

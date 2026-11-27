@@ -6,7 +6,7 @@ import {
   requireSuperAdminPermission,
   requireTenantContext,
   type AuthedRequest,
-} from './auth';
+} from './auth.ts';
 import {
   erpDb,
   nextPurchaseNo,
@@ -15,12 +15,12 @@ import {
   todayIso,
   uid,
   type ErpDatabaseState,
-} from './db/store';
+} from './db/store.ts';
 import {
   buildReversalDraft,
   buildValidatedJournalVoucher,
   type JournalDraft,
-} from '../shared/accountingEngine';
+} from '../shared/accountingEngine.ts';
 import {
   applyDrawerDueCollection,
   applyShiftCorrectionsToSnapshot,
@@ -30,7 +30,7 @@ import {
   normalizeDrawerDues,
   resolveExpenseCreditAccount,
   roundMoney,
-} from '../shared/commissionEngine';
+} from '../shared/commissionEngine.ts';
 import type {
   Branch,
   CategoryDrawer,
@@ -59,7 +59,7 @@ import type {
   SuperAdminUser,
   Tenant,
   TenantStatus,
-} from '../shared/types';
+} from '../shared/types.ts';
 
 function activeTenantId(req: AuthedRequest): string {
   const s = req.session!;

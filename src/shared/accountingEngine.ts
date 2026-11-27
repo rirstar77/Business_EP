@@ -5,8 +5,8 @@ import type {
   JournalLine,
   JournalVoucher,
   Supplier,
-} from './types';
-import { roundMoney } from './commissionEngine';
+} from './types.ts';
+import { roundMoney } from './commissionEngine.ts';
 
 export interface JournalDraft {
   tenantId: string;

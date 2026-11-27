@@ -57,13 +57,13 @@ import type {
   UnifiedTransaction,
   UnitItem,
   UserAccount,
-} from '../../shared/types';
+} from '../../shared/types.ts';
 import {
   buildValidatedJournalVoucher,
   SYSTEM_COA_TEMPLATE,
   type JournalDraft,
-} from '../../shared/accountingEngine';
-import { hashSecret } from '../auth';
+} from '../../shared/accountingEngine.ts';
+import { hashSecret } from '../auth.ts';
 
 export interface ErpDatabaseState {
   version: number;
@@ -2503,13 +2503,31 @@ export class ErpDatabase {
 
   private flushAtomic(snapshot: ErpDatabaseState): void {
     if (!this.filePath) return;
-    const dir = path.dirname(this.filePath);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
+    const writeTo = (targetPath: string) => {
+      const dir = path.dirname(targetPath);
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+      const tmp = `${targetPath}.${process.pid}.${Date.now()}.tmp`;
+      fs.writeFileSync(tmp, JSON.stringify(snapshot, null, 2), 'utf-8');
+      fs.renameSync(tmp, targetPath);
+    };
+    try {
+      writeTo(this.filePath);
+    } catch {
+      // Fallback to /tmp if app working directory is read-only in production container
+      const fallbackPath = '/tmp/khata-erp-store.json';
+      if (this.filePath !== fallbackPath) {
+        this.filePath = fallbackPath;
+        try {
+          writeTo(fallbackPath);
+        } catch {
+          this.filePath = null;
+        }
+      } else {
+        this.filePath = null;
+      }
     }
-    const tmp = `${this.filePath}.${process.pid}.${Date.now()}.tmp`;
-    fs.writeFileSync(tmp, JSON.stringify(snapshot, null, 2), 'utf-8');
-    fs.renameSync(tmp, this.filePath);
   }
 
   public getReadOnlyState(): ErpDatabaseState {
