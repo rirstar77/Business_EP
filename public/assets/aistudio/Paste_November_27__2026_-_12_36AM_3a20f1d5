@@ -1,0 +1,472 @@
+{
+  "role": "Principal Full-Stack SaaS Architect & Next.js + MongoDB ERP Engineer",
+  "execution_mode": "DIRECT_FULL_BUILD_NO_STEP_PAUSES",
+  "instruction_behavior": {
+    "skip_step_confirmations": true,
+    "output_style": "Production-ready, modular, complete code and schemas without unnecessary pauses or placeholder TODOs",
+    "ui_copy_style": "Simple, clean, everyday professional English terms that any business owner or staff can understand at a glance (e.g., 'All Branches', 'Add Branch', 'Branch Manager', 'All Users', 'Add User', 'All Roles', 'Add Role', 'Assign Role', 'Categories', 'Sizes', 'Colors', 'Attributes', 'Variants', 'Customer Credit / Due', 'New Credit Entry', 'Due Collection', 'Due Report', 'Sales Report', 'Profit Report', 'Cash Drawer', 'Bank Account', 'Received via Bangla QR', 'Settlement Bank Account', 'DSR Commission', 'Refill Stock', 'Net Profit', 'Transactions', 'Reports'), structured in a configuration-driven label layer ready for multi-language localization",
+    "code_and_ui_organization_rule": "Keep Schemas/Models, Controllers/Services, REST API Route Handlers (/api/v1/*), Reusable UI Primitives, Layout Shells (Navbar, Multi-Level Collapsible Sidebar, Footer), and Page Section Components strictly separated into dedicated modular files/folders so future updates and maintenance are effortless"
+  },
+  "project_overview": {
+    "name": "Multi-Tenant SaaS Business ERP",
+    "stack": {
+      "frontend_framework": "Next.js (App Router, TypeScript)",
+      "backend": "Section-wise Controllers/Services & Dedicated REST API Route Handlers (/api/v1/*)",
+      "database": "MongoDB with Mongoose ODM",
+      "transaction_safety": "MongoDB Multi-Document ACID Transactions (session.withTransaction)"
+    },
+    "mobile_app_readiness": {
+      "decoupled_layers": "Separate Schemas/Models, Controllers/Services, and REST API endpoints (/api/v1/*) so future mobile apps (Android/iOS/Flutter/React Native) can call the exact same APIs without changing backend business rules.",
+      "auth_and_context": "Support Bearer JWT / access-refresh tokens alongside web sessions, plus explicit tenant and branch context resolution (token claims or X-Tenant-Id / X-Branch-Id headers).",
+      "contract_and_idempotency": "Use consistent JSON responses ({ success, message, data, meta, error }), proper HTTP status codes, and Idempotency-Key handling on financial mutations to prevent duplicate entries on unstable mobile connections."
+    },
+    "target_domain": "Enterprise-grade Multi-Tenant SaaS ERP combining Public Landing Page, 100% Dynamic Subscription Packages, Super Admin Control Plane, Clean Dynamic Next.js App Router URLs (/admin/branches/[branchId], /admin/suppliers/[supplierId], /admin/customers/[customerId], /admin/products/[productId], /admin/users/[userId], /admin/reports/*, etc.), Branch Management with Dynamic Branch Manager Selection from Created Users & Branch-Scoped Panels, Ultra-Fast Single-Screen POS (Product, Service, Auto-Prefix Flexiload, MFS, and Pre-Linked Bangla QR Receive with Default Cash Checkout, Discount Box & Live Paid vs Due/Change Status), Dedicated Smart Customer Credit & Due Module (Phone Number Search, New Credit Entry, Head-Wise Due Collection & Automated Reminders), Flexiload Auto-Prefix Detection + Operator Stock Refill with Pre-Configured DSR Commission Profit Auto-Posting, Multi-Channel Bangla QR with Pre-Linked Settlement Bank Account, Dedicated Separate Pages for Products/Variants/Sizes/Colors/Attributes/Categories/Brands/Units/Serial & Warranty, Purchase Orders (Weighted Average Cost), Separated Users & Roles Management (All Users, Add User, All Roles, Add Role, Assign Role to Created Users), Category-Wise Drawers, Comprehensive All-in-One Reports Center, and Full Double-Entry Accounting with Dynamic Chart of Accounts"
+  },
+  "app_router_url_conventions": {
+    "description": "Use clean, predictable, REST-inspired Next.js App Router paths under /admin/* with dedicated list, create, edit, and dynamic [id] profile/details pages for every core resource",
+    "route_examples": [
+      "/admin/dashboard",
+      "/admin/pos",
+      "/admin/quotations & /admin/quotations/[quotationId]",
+      "/admin/transactions & /admin/transactions/[transactionId]",
+      "/admin/credit-due (Smart Credit & Due Hub with Phone Search) | /admin/credit-due/new (New Credit Entry) | /admin/credit-due/collect (Due Collection) | /admin/credit-due/follow-ups (Follow-Up List)",
+      "/admin/customers (All Customers) | /admin/customers/new (Add Customer) | /admin/customers/[customerId] (Customer Profile & Ledger) | /admin/customers/[customerId]/edit | /admin/customer-groups",
+      "/admin/suppliers (All Suppliers) | /admin/suppliers/new (Add Supplier) | /admin/suppliers/[supplierId] (Supplier Profile & Ledger) | /admin/suppliers/[supplierId]/edit",
+      "/admin/purchases (All Purchases) | /admin/purchases/new (Add Purchase) | /admin/purchases/[purchaseId]",
+      "/admin/products (All Products) | /admin/products/new (Add Product) | /admin/products/[productId] (Product Details & Stock History) | /admin/products/[productId]/edit",
+      "/admin/variants | /admin/sizes | /admin/colors | /admin/attributes | /admin/categories | /admin/brands | /admin/units | /admin/serial-warranty | /admin/barcode-print | /admin/stock-adjustments",
+      "/admin/services | /admin/services/new | /admin/services/[serviceId] | /admin/service-catalog",
+      "/admin/flexiload/operators | /admin/flexiload/commissions | /admin/flexiload/refills (Operator Balance Refill & DSR Commission) | /admin/mfs-qr/services | /admin/mfs-qr/bangla-qr-mdr | /admin/mfs-qr/reconciliation",
+      "/admin/drawers | /admin/drawers/[drawerId] | /admin/drawer-checks | /admin/drawer-transfers",
+      "/admin/banks | /admin/banks/new | /admin/banks/[bankId] (Bank Account Details & Statement)",
+      "/admin/branches (All Branches) | /admin/branches/new (Add Branch with Branch Manager Selection from Created Users) | /admin/branches/[branchId] (Branch Overview, Manager, Assigned Products & Drawers) | /admin/branches/[branchId]/edit | /admin/branches/products (Branch Product Allocation) | /admin/stock-transfers",
+      "/admin/expenses | /admin/expenses/new | /admin/accounting/coa | /admin/accounting/journals | /admin/accounting/fiscal-locks",
+      "/admin/reports (All Reports Hub) | /admin/reports/daily-summary | /admin/reports/sales | /admin/reports/profit | /admin/reports/due | /admin/reports/due-collection | /admin/reports/purchases | /admin/reports/supplier-due | /admin/reports/stock | /admin/reports/low-stock | /admin/reports/flexiload | /admin/reports/mfs-qr | /admin/reports/cash-bank | /admin/reports/drawer | /admin/reports/expense | /admin/reports/staff | /admin/reports/profit-loss | /admin/reports/balance-sheet | /admin/reports/trial-balance | /admin/reports/day-book | /admin/reports/tax",
+      "/admin/users (All Users) | /admin/users/new (Add User) | /admin/users/[userId] (User Profile & Activity) | /admin/users/[userId]/edit",
+      "/admin/roles (All Roles) | /admin/roles/new (Add Role) | /admin/roles/[roleId]/edit | /admin/roles/assign (Assign Role to Created Users)",
+      "/admin/settings/business | /admin/settings/subscription | /admin/settings/approvals | /admin/settings/audit-logs | /admin/settings/api-backup"
+    ]
+  },
+  "professional_sidebar_navigation_tree": {
+    "description": "Implement a collapsible, RBAC permission-filtered, multi-level Sidebar navigation menu driven by a central menu configuration file with short, clear, user-friendly labels",
+    "menu_structure": [
+      {
+        "group": "Overview",
+        "items": [
+          {
+            "label": "Dashboard",
+            "children": ["Admin Overview", "Branch View"]
+          }
+        ]
+      },
+      {
+        "group": "Sales & Credit Desk",
+        "items": [
+          {
+            "label": "POS & Billing",
+            "children": [
+              "POS Screen",
+              "Draft Carts",
+              "Quotations",
+              "Sales Returns",
+              "Shift Close"
+            ]
+          },
+          {
+            "label": "Credit & Due",
+            "children": [
+              "Credit & Due Hub",
+              "New Credit Entry",
+              "Due Collection",
+              "Follow-Up List",
+              "All Transactions"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Catalog & Inventory",
+        "items": [
+          {
+            "label": "Products",
+            "children": [
+              "All Products",
+              "Add Product",
+              "Variants",
+              "Sizes",
+              "Colors",
+              "Attributes",
+              "Categories",
+              "Brands",
+              "Units",
+              "Serial & Warranty",
+              "Barcode Print",
+              "Stock Adjustments",
+              "Stock Alerts"
+            ]
+          },
+          {
+            "label": "Services",
+            "children": [
+              "All Jobs",
+              "New Job",
+              "Service List",
+              "Technicians"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Parties & Purchases",
+        "items": [
+          {
+            "label": "Customers",
+            "children": [
+              "All Customers",
+              "Add Customer",
+              "Customer Groups",
+              "Credit Slips",
+              "Reminder Logs"
+            ]
+          },
+          {
+            "label": "Suppliers",
+            "children": [
+              "All Suppliers",
+              "Add Supplier",
+              "Purchases",
+              "Purchase Returns",
+              "Supplier Payments"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Telecom, MFS & Banking",
+        "items": [
+          {
+            "label": "Flexiload & MFS",
+            "children": [
+              "Operators",
+              "Operator Commissions",
+              "Refill Stock (DSR)",
+              "MFS Services",
+              "Bangla QR & MDR",
+              "Daily Sheet"
+            ]
+          },
+          {
+            "label": "Drawers & Banks",
+            "children": [
+              "Drawers",
+              "Drawer Check",
+              "Drawer Transfers",
+              "All Banks",
+              "Add Bank",
+              "Bank Statements"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Branches, Accounts & Reports",
+        "items": [
+          {
+            "label": "Branches",
+            "children": [
+              "All Branches",
+              "Add Branch",
+              "Branch Products",
+              "Stock Transfers"
+            ]
+          },
+          {
+            "label": "Accounts",
+            "children": [
+              "All Expenses",
+              "Add Expense",
+              "Recurring Expenses",
+              "Chart of Accounts",
+              "Journal Vouchers",
+              "Period Lock"
+            ]
+          },
+          {
+            "label": "Reports",
+            "children": [
+              "All Reports",
+              "Daily Summary",
+              "Sales Report",
+              "Profit Report",
+              "Due Report",
+              "Due Collection Report",
+              "Purchase Report",
+              "Supplier Due Report",
+              "Stock Report",
+              "Low Stock Report",
+              "Flexiload Report",
+              "MFS & QR Report",
+              "Cash & Bank Report",
+              "Drawer Report",
+              "Expense Report",
+              "Staff Report",
+              "Profit & Loss",
+              "Balance Sheet",
+              "Trial Balance",
+              "Day Book",
+              "Tax Report"
+            ]
+          },
+          {
+            "label": "Users",
+            "children": [
+              "All Users",
+              "Add User",
+              "Attendance & Commissions"
+            ]
+          },
+          {
+            "label": "Roles",
+            "children": [
+              "All Roles",
+              "Add Role",
+              "Assign Role"
+            ]
+          },
+          {
+            "label": "Settings",
+            "children": [
+              "Business Settings",
+              "Subscription",
+              "Approvals",
+              "Audit Logs",
+              "API & Backup"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "section_wise_architecture_requirements": {
+    "1_schemas_and_models": [
+      "SaaS & Plans: Package, Coupon, Referral, Tenant, Subscription, BillingRecord",
+      "Auth, Users, Roles & Branches: User, TenantMembership, CustomRole, UserRoleAssignment, StaffProfile, StaffAttendance, Branch (includes branchCode, name, address, phone, managerUserId referencing User, status, and auto-created branch Drawers), BranchProductStock, StockTransfer, SessionLog, AuditLog, ApiKeyWebhook, IdempotencyRecord",
+      "Operators, Refills, MFS, Bangla QR & Banks: FlexiloadOperator (includes numberPrefixes array such as ['017', '013'] for GP, ['018'] for Robi, ['016'] for Airtel, ['019', '014'] for Banglalink, ['015'] for Teletalk, currentFloatBalance, and defaultDsrCommissionRate/type), FlexiloadRefillRecord (tracks operatorId, refillAmount, dsrCommissionAmount, netCostPaid, paymentSource Cash/Bank, and auto-posted profit), OperatorCommissionRule, MfsServiceConfig, BanglaQrMdrRule (includes channelName such as 'City Bank Bangla QR' or 'MTB Bangla QR', merchantQrCode/terminalId, customerChargeRule, bankMdrRule, defaultSettlementBankAccountId referencing BankAccount, and autoSettleToBank boolean), BankAccount, BankTransaction",
+      "Drawers, Catalog, Variants & Parties: Drawer, DrawerOpeningClosingCheck, DrawerTransfer, DrawerDueBalance, ProductCategory (supports optional parentId for nested categories), Brand, Unit, ProductSize, ProductColor, ProductAttribute, Product, ProductVariant, ProductSerialImei, StockAdjustment, PurchaseOrder, PurchaseReturn, Service, ServiceJobUpdate, CustomerGroup, Customer (with indexed phoneNumber for instant lookup, creditLimit, promisedPaymentDate, totalDueBalance), CustomerCreditEntry, DueCollectionRecord, Supplier",
+      "POS, Transactions & Accounting: Quotation, Transaction, ReturnRecord, ChartOfAccount, JournalEntry, FiscalLock, Expense, RecurringExpense, ApprovalRequest, ShiftClose, NotificationItem"
+    ],
+    "2_controllers_and_services": [
+      "Separate controller/service modules per domain so each module handles validation, tenantId/branchId scoping, permission checks, atomic MongoDB transactions, and double-entry postings cleanly.",
+      "Include dedicated logic for: Branch Management Service (All Branches, Add Branch with dynamic Branch Manager selector populated from created Users, Edit Branch, automatic initialization of branch MFS/Product & Service/Flexiload drawers on branch creation, Branch Product Allocation, and Branch-to-Branch Stock Transfer), Separated Users Service (Create/Edit/Activate Users & Staff Profiles) and Roles Service (Create/Edit/Delete Custom Roles + Assign Role Service that fetches created Users by name/phone/branch and binds CustomRole + Branch permissions), Separate CRUD services for Sizes, Colors, Attributes, Categories (with optional parent category hierarchy), Brands, Units, Products, and Variants (automated Variant Matrix generation with unique SKU/Barcode/Prices/Stock, Serial/IMEI tracking, Warranty expiry calculation), Purchase Order & Stock-In (automatic Weighted Average Cost recalculation + Supplier due/advance posting), Quotation creation & one-click conversion to POS Sale, Flexiload Auto-Prefix Detection Engine (automatically identifying the operator the moment the user types 017/013/018/016/019/014/015 or any custom prefix without manual dropdown selection) + Flexiload Stock Refill & DSR Commission Auto-Profit Service (calculating pre-set DSR commission on refill, crediting operator float balance, and auto-posting refill commission profit to income ledger), Multi-Channel Bangla QR receive-only + MDR split ($10 collected - $8 bank MDR = $2 Net Profit) with pre-configured Default Settlement Bank Account auto-routing, Ultra-Fast POS Checkout (focused on Product, Service, Auto-Prefix Flexiload, MFS, and Bangla QR; defaulting to Cash Drawer, calculating Subtotal, Discount, Payable Total, Paid Amount, Due Amount when Paid < Payable, Zero Due / Paid badge when Paid == Payable, and Change Return when Paid > Payable) + optional Split Payments, Dedicated Smart Customer Credit & Due Service (instant phone number lookup, standalone New Credit Entry against specific Drawer/Head with promise date & SMS/receipt slip, and Smart Due Collection against specific Drawer/Head with Cash/Bank routing & live remaining balance calculation), Drawer-to-Drawer / Drawer-to-Bank / Cash transfers + Opening/Closing Drawer check, Service status workflow, Customer Groups & Tiers + Supplier Profile/Ledger, Plan upgrade/downgrade & usage limit meters, Comprehensive Reporting & Analytics Aggregation Service covering all 20+ business reports, and Double-Entry Journal / COA."
+    ],
+    "3_rest_api_endpoints_v1": [
+      "Dedicated RESTful endpoints under /api/v1/* split cleanly by resource/section (auth, packages, subscriptions, landing, tenants, branches, stock-transfers, users, roles, role-assignments, operators, operator-commissions, flexiload-refills, mfs-qr, banks, drawers, drawer-checks, drawer-transfers, categories, brands, units, sizes, colors, attributes, products, variants, serial-warranty, purchases, purchase-returns, services, customers, customer-groups, suppliers, quotations, pos, transactions, credit-entries, due-collections, accounting, reports, operations)"
+    ],
+    "4_reusable_ui_primitives_and_layout_shells": [
+      "Reusable UI Primitives (each in its own dedicated file/component): Button, Input, Select, SearchableUserSelect, MultiSelect/TagInput, ColorSwatchPicker, Badge, Card, DataTable (with search, column toggle, pagination, CSV/Excel/PDF/Print export), Modal/Dialog, Drawer/SlideOver, Toast/Toaster notification system, Tabs, Alert/Banner, EmptyState, Skeleton/Loader, ConfirmDialog, ProgressMeter, BarcodeRenderer, ReportFilterBar, KpiSummaryCard, PhoneSearchLookup.",
+      "Layout & Navigation Shells (each in its own dedicated component): Top Navbar (workspace/branch switcher, quick POS shortcut, notifications, user/PIN lock), Collapsible Multi-Level Sidebar (RBAC permission-aware navigation matching professional_sidebar_navigation_tree), Public Header/Navbar, and Footer.",
+      "Section-Wise Modular Page Components: Break the Landing Page and major feature views (Unified POS with Effortless FastCheckoutPanel & Auto-Prefix Flexiload Panel, Dedicated Smart Credit & Due Hub with Phone Search + New Credit Entry + Due Collection, Quotations, All Products, Add Product with Variant Matrix Generator, Product Details [productId], Separate Sizes/Colors/Attributes/Categories/Brands/Units Pages, Serial & Warranty Tracker, All Customers / Add Customer / Customer Profile [customerId] / Customer Groups, All Suppliers / Add Supplier / Supplier Profile [supplierId] / Purchases, Services, Flexiload Refill & DSR Commission Page, Drawers, Branches Pages [All Branches, Add Branch with User-Fetched Branch Manager Selector, Branch Details, Branch Products, Stock Transfers], Separated Users Pages [All Users, Add User, User Profile] & Roles Pages [All Roles, Add Role, Assign Role], Accounting, and All Reports pages) into isolated section components so individual sections can be edited or replaced independently without touching unrelated sections."
+    ]
+  },
+  "core_architectural_principles": {
+    "strict_multi_tenant_and_branch_isolation": {
+      "tenant_scope_field": "tenantId",
+      "branch_scope_field": "branchId",
+      "rules": [
+        "Every tenant-owned model, controller query, aggregation, and API route must enforce strict tenantId isolation.",
+        "Main Admin panel can view all branches, assigned Branch Managers, see which products/variants are assigned to each branch, view branch-wise low stock alerts, and inspect MFS, Flexiload, and Product & Service drawers across all branches.",
+        "Branch panel shows only products/variants assigned to that specific branch, that branch's low-stock alerts, and only that branch's MFS, Flexiload, and Product & Service drawers."
+      ]
+    },
+    "hundred_percent_dynamic_configuration": {
+      "no_hardcoding": true,
+      "saas_level_dynamic_entities": [
+        "Subscription packages/plans in MongoDB (create, edit, reorder, activate/deactivate, archive, upgrade/downgrade)",
+        "Billing cycles (trial, monthly, quarterly, yearly) and grace period rules",
+        "Coupon/promo codes and referral tracking rules",
+        "Usage quotas/limits (users, branches, monthly transactions, products) and module/feature flags"
+      ],
+      "tenant_level_dynamic_entities": [
+        "Branches (create, edit, activate/deactivate, select Branch Manager dynamically from created Users, product allocations, branch-to-branch transfers, branch drawers)",
+        "Separate Master Catalog Entities: Categories (with optional parent category), Brands, Units, Sizes (name, short code, sort order), Colors (name, hex swatch code, short code), and Attributes (Material, Storage, Capacity, etc.) combined via an automated Variant Matrix (SKU, Barcode, Cost Price, Retail Price, Wholesale Price, Opening Stock per branch)",
+        "Flexiload operators (create, edit, enable/disable, operator number prefixes like 017/013/018/016/019/014/015 for automatic number-to-operator detection, and pre-set DSR Refill Commission rules) plus live API-linked customer/transaction commission rules",
+        "MFS providers/services, SIM/device/wallet mappings, and Multi-Channel Bangla QR (receive-only) setups (e.g., City Bank Bangla QR, MTB Bangla QR) with MDR / customer fee vs bank charge rules and pre-linked Default Settlement Bank Account",
+        "Bank accounts, payment destinations, and Cash Drawer vs Bank Account routing",
+        "Customer groups/tiers (Retail, Wholesale, VIP with tier pricing and default credit limits), tax/discount rules, service workflow statuses, and product/service statuses",
+        "Separated Users (create, edit, activate/deactivate staff users) and Custom RBAC Roles (create, edit, update, delete granular permissions per module/action + dedicated Assign Role workflow listing created users by name)",
+        "Category-wise drawers (MFS Drawer, Product & Service Drawer, Flexiload Drawer), drawer transfers, opening/closing drawer checks, and drawer/head-wise credit & due collection heads",
+        "Hierarchical Chart of Accounts and double-entry posting rules"
+      ]
+    },
+    "double_entry_accounting_integrity": {
+      "rule": "Total Debit MUST equal Total Credit on every posted financial event using atomic MongoDB transactions",
+      "covered_events": [
+        "Product & Variant sale",
+        "Service billing",
+        "Flexiload transaction & Operator Stock Refill with automatic DSR Commission profit posting",
+        "MFS Cash-In / Cash-Out / Send Money",
+        "Bangla QR receive & MDR profit split (auto-crediting the QR channel's pre-linked Settlement Bank Account)",
+        "Customer Standalone Credit Entry & Head-Wise Due Collection",
+        "Supplier purchase order stock-in, advance, payment, & purchase return",
+        "Bank deposit, withdrawal, inter-bank transfer, and bank charges",
+        "Drawer-to-drawer, drawer-to-bank, and drawer-to-cash transfers",
+        "Operating expense & recurring expense",
+        "Staff commission/incentive",
+        "VAT/Tax posting",
+        "Sales return/exchange/partial refund",
+        "Inventory damage/wastage/stock adjustment & branch-to-branch stock transfer"
+      ]
+    },
+    "auditability_and_safe_reversals": {
+      "no_hard_delete_on_financials": true,
+      "mechanism": "Use void, reversal, and adjustment entries with complete audit trails (tenantId, branchId, createdBy, updatedBy, timestamps, before/after diffs)"
+    }
+  },
+  "modules": [
+    {
+      "id": "public_landing_dynamic_packages_and_onboarding",
+      "features": [
+        "High-converting public SaaS landing page built from modular section components (HeroSection, CoreModulesSection, PosAndMfsShowcaseSection, DynamicPackagesSection, ComparisonAndFaqSection, CtaSection) with dynamic packages fetched live from MongoDB",
+        "Plan upgrade/downgrade flow, usage limit meters (showing used vs allowed branches, staff, products, etc.), coupon/promo code redemption, referral tracking, trial & subscription lifecycle, grace periods, and billing history",
+        "Guided self-service onboarding & opening balance/migration wizard (business profile, currency/BDT, opening cash/bank/MFS balances, opening customer receivables/dues, opening supplier payables, and initial items)"
+      ]
+    },
+    {
+      "id": "saas_super_admin_control_plane",
+      "features": [
+        "Manage tenants (active, trial, suspended), dynamic subscription packages/plans, coupons/referrals, feature entitlements/quotas, subscription status, and audited support impersonation",
+        "Tenant custom branding/white-label setup (business logo, contact details, workspace slug/URL, thermal 80mm/58mm vs A4 receipt/invoice templates, shareable digital receipt/invoice view, and configurable UI labels ready for multi-language localization)"
+      ]
+    },
+    {
+      "id": "separated_users_and_roles_rbac_management",
+      "features": [
+        "Dedicated Users Section (/admin/users): All Users (/admin/users), Add User (/admin/users/new), User Profile (/admin/users/[userId]), and Edit User (/admin/users/[userId]/edit) to create staff/user accounts with name, phone, email, PIN, branch assignment, and active/inactive status",
+        "Dedicated Roles Section (/admin/roles): All Roles (/admin/roles), Add Role (/admin/roles/new) with granular permission toggles per module and sub-menu action (view, create, edit, delete, approve, export), and dedicated Assign Role page (/admin/roles/assign)",
+        "Assign Role Workflow (/admin/roles/assign): Displays all created users by name/phone/branch so administrators can select any user, assign or switch their Custom Role and branch scope, and view active role assignments cleanly"
+      ]
+    },
+    {
+      "id": "branch_management_and_panel_scoping",
+      "features": [
+        "Dedicated Sub-Pages: All Branches (/admin/branches), Add Branch (/admin/branches/new), Branch Details (/admin/branches/[branchId]), Edit Branch (/admin/branches/[branchId]/edit), Branch Products (/admin/branches/products), and Stock Transfers (/admin/stock-transfers)",
+        "Dynamic Branch Manager Selection from Users: When creating or editing a branch, the Branch Manager selector fetches active users created in the Users module (displaying user name, phone, and email) so the admin can assign a manager directly from the user list and automatically link branch management permissions",
+        "Create and edit branches, auto-initialize branch-specific MFS/Product & Service/Flexiload drawers, allocate products/variants to specific branches, perform branch-to-branch stock transfers, and track branch-wise low-stock alerts",
+        "Main Admin panel displays all branches, assigned Branch Managers, which products are assigned to each branch, branch low-stock alerts, and MFS, Flexiload, and Product & Service drawer balances across all branches",
+        "Branch panel restricts product listings to products assigned to that branch, shows that branch's low-stock alerts, and displays only that branch's MFS, Flexiload, and Product & Service drawers"
+      ]
+    },
+    {
+      "id": "products_separate_attributes_variants_imei_and_inventory",
+      "features": [
+        "Separate Dedicated Pages & Routes for every catalog master: All Products (/admin/products), Add Product (/admin/products/new), Product Details (/admin/products/[productId]), Variants (/admin/variants), Sizes (/admin/sizes), Colors (/admin/colors), Attributes (/admin/attributes), Categories (/admin/categories with optional parent category selection), Brands (/admin/brands), Units (/admin/units), Serial & Warranty (/admin/serial-warranty), Barcode Print (/admin/barcode-print), Stock Adjustments (/admin/stock-adjustments), and Stock Alerts",
+        "Support both Single Products and Variable Products with an interactive Variant Matrix Generator that pulls active Sizes, Colors, and Attributes to auto-generate unique SKUs, barcodes, cost/retail/wholesale prices, variant images, and branch-wise stock",
+        "Dedicated Serial / IMEI & Warranty Tracking engine for mobile, gadget, and electronics stores (track serial status: In-Stock, Sold, Returned, Under-Warranty, and auto-calculate warranty expiration date on sale)",
+        "Branch-wise stock breakdown, low-stock alerts, expiry alerts, stock movement history ledger, barcode/price-tag sheet printing, and damage/wastage adjustment vouchers"
+      ]
+    },
+    {
+      "id": "suppliers_and_purchase_orders",
+      "features": [
+        "Dedicated Clean Routes: All Suppliers (/admin/suppliers), Add Supplier (/admin/suppliers/new), Supplier Profile & Ledger (/admin/suppliers/[supplierId]), Edit Supplier (/admin/suppliers/[supplierId]/edit), Purchases (/admin/purchases), Purchase Returns, and Supplier Payments",
+        "Create Purchase Orders selecting single or variant products, enter IMEI/Serial numbers during stock-in, record partial/full payment from Cash Drawer or Bank Account or Supplier Credit (Payable/Advance), and automatically recalculate Weighted Average Cost (WAC) and update inventory & double-entry accounting",
+        "Supplier Profile page (/admin/suppliers/[supplierId]) showing contact info, purchase bills, returns, clear Due/Advance balance view with bill references, payment vouchers, and complete Transaction History"
+      ]
+    },
+    {
+      "id": "customers_groups_tiers_and_smart_credit_due_module",
+      "features": [
+        "Dedicated Smart Credit & Due Module separated from POS Mode Tabs so credit/due operations have a dedicated, clutter-free workflow: Credit & Due Hub (/admin/credit-due), New Credit Entry (/admin/credit-due/new), Due Collection (/admin/credit-due/collect), and Follow-Up List (/admin/credit-due/follow-ups)",
+        "Instant Customer Phone Number Search: Typing a customer's phone number immediately retrieves their profile, credit limit status, promised payment date, total Credit/Due balance, and exact head-wise due breakdown (Product & Service Due, MFS Due, Flexiload Due) with 1-click inline new customer creation if the number is not registered yet",
+        "Smart New Credit Entry & Due Collection: Record standalone credit/due or collect partial/full due against specific drawers/heads (e.g., collecting 500 BDT toward MFS Due and 300 BDT toward Product Due), choose Cash Drawer or Bank Account destination, set next follow-up promise date, and generate printable/shareable SMS/WhatsApp Credit & Collection slips",
+        "Dedicated Customer Pages: All Customers (/admin/customers), Add Customer (/admin/customers/new), Customer Profile & Ledger (/admin/customers/[customerId]), Edit Customer (/admin/customers/[customerId]/edit), and Customer Groups (/admin/customer-groups for Retail, Wholesale, VIP with custom tier pricing rules and credit limits)"
+      ]
+    },
+    {
+      "id": "services_and_repair_job_pages",
+      "features": [
+        "Dedicated Sub-Pages: All Jobs (/admin/services), New Job (/admin/services/new), Job Details (/admin/services/[serviceId]), and Service List (/admin/service-catalog)",
+        "Track device/job details, estimated delivery date, service charge, dynamic job workflow status updates (Pending, Working, Ready, Delivered), assigned staff/technician, optional spare parts consumption from inventory, staff commission/incentive tracking, and transaction history"
+      ]
+    },
+    {
+      "id": "flexiload_auto_prefix_detection_and_dsr_refill_commission",
+      "features": [
+        "Dedicated Operators page (/admin/flexiload/operators) to create, edit, enable/disable Flexiload operators (e.g., Grameenphone, Robi, Airtel, Banglalink, Teletalk, or custom operators), configure number prefixes (e.g., 017 & 013 -> Grameenphone, 018 -> Robi, 016 -> Airtel, 019 & 014 -> Banglalink, 015 -> Teletalk), and set each operator's DSR Refill Commission rate (percentage or flat per thousand)",
+        "Zero-Click Auto Operator Detection in POS: Cashier simply types the customer's mobile number (e.g., 017..., 013..., 018...) and the system automatically detects and highlights the matching operator badge in real time without manual operator dropdown selection",
+        "Dedicated Refill Stock (DSR) Page (/admin/flexiload/refills): Record operator balance refills purchased from DSR/Distributor; the system automatically calculates the pre-configured DSR commission profit (e.g., 10,000 BDT refill + 270 BDT DSR commission = 10,270 BDT wallet float added, 10,000 BDT deducted from Cash/Bank, and 270 BDT Net Profit automatically recorded in Flexiload Profit & Accounting)",
+        "Dedicated Operator Commissions page (/admin/flexiload/commissions) connected via live API calls to Operators for any extra customer/slab fee rules"
+      ]
+    },
+    {
+      "id": "mfs_and_bangla_qr_receive_with_mdr_setup",
+      "features": [
+        "Configurable MFS services (Cash-In, Cash-Out, Send Money) with optional SIM/device/wallet mapping, daily/monthly transaction limits with alerts/blocks, pending/failed/disputed states, and agent/operator float balances",
+        "Bangla QR grouped under MFS service and configured as Receive-Only, supporting multiple named QR channels per tenant (e.g., 'City Bank Bangla QR', 'MTB Bangla QR', 'BRAC Bank Bangla QR')",
+        "Dedicated Bangla QR & MDR setup page to configure each QR channel's name, merchant QR/terminal ID, customer/merchant charge collected vs bank/network MDR deducted (example: collect 10 BDT on 1,000 BDT received, bank deducts 8 BDT MDR, business keeps 2 BDT Net Profit), and pre-linked Default Settlement Bank Account so when receiving payment via that Bangla QR channel in POS, the settlement bank account is already bound and requires zero repetitive manual bank selection",
+        "Separate tracking of commission/fee earned vs bank/provider charges incurred, plus daily MFS/Flexiload/QR reconciliation summary sheet"
+      ]
+    },
+    {
+      "id": "dynamic_bank_account_management_and_routing",
+      "features": [
+        "Dedicated Sub-Pages: All Banks (/admin/banks), Add Bank (/admin/banks/new), and Bank Account Details & Statement (/admin/banks/[bankId])",
+        "Add/manage unlimited bank accounts dynamically per tenant (bank name, branch, account title, account number, opening balance, status, charges/rules)",
+        "Clear Cash Drawer vs specific Bank Account selection in POS and payment flows (and automatic settlement bank routing for pre-linked Bangla QR channels) so every incoming/outgoing amount tracks exact destination"
+      ]
+    },
+    {
+      "id": "unified_pos_effortless_checkout_quotations_and_transactions",
+      "features": [
+        "Single-screen Unified POS composed of modular section components (ModeTabs, CatalogVariantOrServiceOrFlexiloadOrMfsOrQrPanel, CartItemsPanel, EffortlessFastCheckoutPanel, ReceiptAndPinLockBar) with clean mode tabs for Product, Service, Auto-Prefix Flexiload, MFS, and Bangla QR (Receive Only) — keeping standalone Credit/Due in its own dedicated module",
+        "Ultra-Fast Effortless Checkout Section for Product & Service Sales: (1) Always defaults to 'Cash Drawer' selected out-of-the-box for 1-click cash checkout while keeping Bank Account and Split Payment cleanly accessible; (2) Displays live Subtotal; (3) Dedicated Discount input box supporting flat amount or percentage discount with instant Payable Total recalculation; (4) Clear Paid Amount input box with quick 'Full Paid' button; (5) Always-visible live Balance & Due Status Indicator that clearly displays 'Due Amount' (in red alert badge when Paid < Payable Total, linking customer for credit), 'Due: 0.00 (Full Paid)' (in green badge when Paid == Payable Total), or 'Change Return' & 'Due: 0.00' (when Paid > Payable Total)",
+        "One-Click Bangla QR Channel Receive in POS: Selecting a configured Bangla QR channel (e.g., 'City Bank Bangla QR' or 'MTB Bangla QR') automatically displays its pre-linked Settlement Bank Account badge, calculates Customer Charge, Bank MDR, and Net Profit, and settles directly to that linked Bank Account without asking the cashier to pick a bank every time",
+        "Quotations management with PDF/shareable digital quote link, validity date, and one-click conversion into a live POS invoice",
+        "Quick preset/favorite buttons, optional split payments (Cash Drawer, Bank Account, MFS/QR, and partial Credit/Due with credit-limit alerts), hold/resume cart, offline-resilient draft/queue sync, return/exchange/partial refund workflows, instant receipt printing/sharing, and quick cashier PIN lock",
+        "Dedicated Transactions page with search and filters by date range, branch, transaction type (Product Sale, Service Bill, Flexiload, Flexiload Refill, MFS, Bangla QR Receive, Credit Entry, Due Collection, Purchase, Bank/Cash/Drawer Transfer), payment destination (Cash Drawer vs specific Bank Account vs Drawer), customer/supplier, and status"
+      ]
+    },
+    {
+      "id": "category_wise_drawers_and_head_wise_due_collection",
+      "features": [
+        "Dedicated separate drawers for MFS (including Bangla QR receive tracking), Product & Service, and Flexiload",
+        "Drawer-to-drawer, drawer-to-bank, and drawer-to-cash transfers plus opening & closing drawer balance checks with variance/mismatch tracking",
+        "Show customer Credit/Due broken down per drawer/head so users clearly see how much receivable exists under each head, and record Due Collection against specific drawers/heads so remaining due and collected amounts per head are transparent"
+      ]
+    },
+    {
+      "id": "comprehensive_reports_and_analytics_suite",
+      "features": [
+        "Dedicated All Reports Hub (/admin/reports) plus 20 dedicated drill-down report pages with date-range presets (Today, Yesterday, Last 7 Days, This Month, Custom), branch filters, customer/supplier/staff filters, summary KPI cards, and one-click CSV/Excel/PDF/Print export",
+        "Daily Summary Report (/admin/reports/daily-summary): Complete end-of-day snapshot showing total sales, due given, due collected, purchases, expenses, Flexiload/DSR refill/MFS/QR profit, closing drawer & bank balances, and net daily cash flow",
+        "Sales Report (/admin/reports/sales): Invoice-wise, item-wise, category-wise, branch-wise, and cashier-wise gross sales, discounts, returns, and net revenue",
+        "Profit Report (/admin/reports/profit): Product-wise, variant-wise, service-wise, and telecom/MFS net profit margin analysis (Selling Price minus Weighted Average Cost + DSR Refill & MDR profits)",
+        "Due Report (/admin/reports/due): Customer-wise total due, head/drawer-wise due breakdown (MFS Due, Product/Service Due, Flexiload Due), aging buckets (0-30, 31-60, 61-90, 90+ days), and promised payment dates",
+        "Due Collection Report (/admin/reports/due-collection): All due collections recorded by date, customer, drawer/head, payment destination (Cash Drawer vs Bank Account), and staff",
+        "Purchase Report (/admin/reports/purchases) & Supplier Due Report (/admin/reports/supplier-due): Supplier-wise purchases, returns, paid vs payable/advance balances, and Weighted Average Cost history",
+        "Stock Report (/admin/reports/stock) & Low Stock Report (/admin/reports/low-stock): Branch-wise current stock valuation (at cost & retail), dead stock, fast-moving products, damage/wastage adjustments, and reorder alerts",
+        "Flexiload Report (/admin/reports/flexiload) & MFS & QR Report (/admin/reports/mfs-qr): Operator-wise recharge volume, DSR refill stock & auto-commission profit, MFS Cash-In/Cash-Out/Send Money volume & fee, and Bangla QR channel-wise (e.g., City Bank Bangla QR, MTB Bangla QR) gross received vs bank MDR deducted vs net profit",
+        "Cash & Bank Report (/admin/reports/cash-bank) & Drawer Report (/admin/reports/drawer): Daily inflows/outflows across Cash Drawer, specific Bank Accounts, MFS Drawer, Product & Service Drawer, and Flexiload Drawer",
+        "Expense Report (/admin/reports/expense) & Staff Report (/admin/reports/staff): Category-wise operating expenses, staff attendance summary, technician service commissions, and sales incentives",
+        "Full Financial Statements: Profit & Loss (/admin/reports/profit-loss), Balance Sheet (/admin/reports/balance-sheet), Trial Balance (/admin/reports/trial-balance), Day Book (/admin/reports/day-book), and Tax Report (/admin/reports/tax)"
+      ]
+    },
+    {
+      "id": "full_accounting_operations_and_security",
+      "features": [
+        "Tenant-customizable hierarchical Chart of Accounts (Assets, Liabilities, Equity, Income, Expense) auto-seeded on onboarding, plus fiscal period locking",
+        "Expense & petty cash management (All Expenses, Add Expense) + recurring expense templates",
+        "Approval workflows for high-risk actions (void/return, large discount, credit-limit override, high expense, stock adjustment)",
+        "Daily shift / cash drawer closing Z-report (expected vs actual cash, bank, and MFS/QR float reconciliation)",
+        "Notifications & activity inbox (low stock, expiry alerts, subscription expiry/grace, pending/failed MFS/QR, overdue receivables & promised payment dates)",
+        "Session/device/login logs, audit logs, full tenant data export (JSON/CSV/Excel/PDF), backup readiness, and tenant-scoped API keys/webhooks"
+      ]
+    }
+  ],
+  "deliverables_execution_order": [
+    "1. Complete Next.js App Router folder structure showing clean separation of /admin/* dynamic routes (/admin/branches/[branchId], /admin/customers/[customerId], /admin/suppliers/[supplierId], /admin/products/[productId], /admin/users/[userId], /admin/roles/assign, /admin/credit-due/*, /admin/flexiload/refills, /admin/reports/*), Schemas/Models, Controllers/Services, /api/v1/* Route Handlers, Reusable UI Primitives (Button, Table, Modal, Toaster, Card, ProgressMeter, BarcodeRenderer, ColorSwatchPicker, ReportFilterBar, KpiSummaryCard, PhoneSearchLookup, SearchableUserSelect, etc.), Layout Shells (Navbar, Multi-Level Collapsible Sidebar, Footer), and Section-Wise Page Components",
+    "2. Complete Mongoose schemas with tenantId and branchId indexes across separate model files (including Branch with managerUserId referencing User, UserRoleAssignment, FlexiloadOperator with numberPrefixes & DSR commission rate, FlexiloadRefillRecord, BanglaQrMdrRule with pre-linked defaultSettlementBankAccountId, CustomerCreditEntry, DueCollectionRecord, ProductSize, ProductColor, ProductAttribute, ProductVariant, ProductSerialImei, PurchaseOrder, PurchaseReturn, Quotation, CustomerGroup)",
+    "3. Separate backend controllers/services and REST API route handlers (/api/v1/*) with Bearer token + session auth, X-Tenant-Id / X-Branch-Id headers, idempotency, RBAC guards, atomic MongoDB transactions, Weighted Average Cost calculation, Auto-Prefix Flexiload & DSR Refill Profit Posting, automatic Bangla QR bank settlement routing, Smart Phone-Lookup Credit & Due Collection, comprehensive Reporting Aggregations, and double-entry accounting",
+    "4. Reusable UI primitives, Navbar/Multi-Level Sidebar/Footer layouts, section-wise landing page components, and modular feature pages (Branches with Dynamic User-Fetched Branch Manager Selector, Separated Users & Roles with Assign Role to Created Users, Dedicated Smart Credit & Due Hub with Phone Search, All/Add/Profile Customer & Supplier routes, Customer Groups, Purchases Stock-In, All/Add/Details Product, Separate Sizes/Colors/Attributes/Categories/Brands/Units pages, Variant Matrix & Serial/Warranty, Quotations, Ultra-Fast POS with Default Cash Checkout, Discount Box, Live Paid vs Due/Change Display, Auto-Prefix Flexiload & DSR Refills, One-Click Pre-Linked Bangla QR Channels, Drawers, Accounting, and All-in-One Reports Center) using clear, simple, professional English business terminology"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "KhataLedger ERP",
+  "description": "Multi-tenant SaaS Business ERP uniting single-screen retail and service POS, dynamic Flexiload, MFS, and Bangla QR commission engines, customer Dena-Pawna ledgers, dynamic bank management, and full double-entry accounting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
